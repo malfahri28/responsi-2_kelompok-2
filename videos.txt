@@ -1,0 +1,7 @@
+1|Inception|Sci-Fi|148|8.80|14
+2|Interstellar|Sci-Fi|169|9.20|15
+3|The Dark Knight|Action|152|9.00|12
+4|Parasite|Drama|132|8.50|11
+5|Spider-Man: Across the Spider-Verse|Animation|140|8.90|11
+6|Avengers: Doomsday|Sci-Fi|150|9.00|1
+7|Agak Laen|Comedy|119|8.07|3
