@@ -35,7 +35,7 @@
    - [Bagian 6: Fitur Wajib (CRUD Katalog & Watchlist)](#bagian-6-fitur-wajib-crud-katalog--watchlist)
    - [Bagian 7: Fitur Tambahan (Riwayat, Pencarian, Rating)](#bagian-7-fitur-tambahan-riwayat-pencarian-rating)
    - [Bagian 8: Program Utama (`main`)](#bagian-8-program-utama-main)
-6. [Ringkasan Output CLI Interaktif & Penelusuran Alur Program](#ringkasan-output-cli-interaktif--penelusuran-alur-program)
+6. [Ringkasan Output CLI Interaktif (Seluruh Menu 0–10)](#ringkasan-output-cli-interaktif-seluruh-menu-010)
 7. [Format Database File (`.txt`)](#format-database-file-txt)
 8. [Cara Kompilasi & Menjalankan](#cara-kompilasi--menjalankan)
 
@@ -291,78 +291,257 @@ int main() {
 
 ---
 
-## Ringkasan Output CLI Interaktif & Penelusuran Alur Program
+## Ringkasan Output CLI Interaktif (Seluruh Menu 0–10)
 
-Saat menjalankan program (`.\netflix_simulator.exe`), CLI menampilkan panel berbingkai rapi dari **Menu Utama** hingga simulasi pemutar media dan pembaruan rating:
+Berikut adalah tampilan *output* dari **Menu Utama** beserta seluruh **11 pilihan fitur (`0`–`10`)** sesuai data tersimpan pada `videos.txt`, `watchlists.txt`, dan `riwayat.txt`:
+
+### 0. Tampilan Menu Utama
+```text
+================================================================================
+              N E T F L I X   S T R E A M I N G   S I M U L A T O R             
+================================================================================
+ [STATUS] Tidak ada video yang sedang diputar.
+--------------------------------------------------------------------------------
+ >> MENU UTAMA
+
+  1. Tampilkan Semua Film (Katalog)
+  2. Tambah Film Baru
+  3. Buat Daftar Tontonan (Watchlist) Baru
+  4. Tambahkan Film ke Watchlist
+  5. Putar Film dari Watchlist (Animasi)
+  6. Hentikan Pemutaran Film
+  7. Kelola Watchlist (Edit / Hapus)
+  ----------------------------------------------
+  8. Lihat Riwayat Tontonan
+  9. Cari Film (Judul / Kategori)
+ 10. Beri Rating Film yang Telah Ditonton
+  0. Keluar
+
+  Pilih Menu (0-10):
+```
+
+### 1. Output Menu 1 — Tampilkan Semua Film (Katalog)
+```text
+================================================================================
+              N E T F L I X   S T R E A M I N G   S I M U L A T O R             
+================================================================================
+ [STATUS] Tidak ada video yang sedang diputar.
+--------------------------------------------------------------------------------
+ >> KATALOG FILM TERSEDIA
+
+ ID   | Judul                                | Kategori     | Durasi   | Rating 
+ ------------------------------------------------------------------------------
+ 1    | Inception                            | Sci-Fi       |  148 mnt | 8.8/10
+ 2    | Interstellar                         | Sci-Fi       |  169 mnt | 9.2/10
+ 3    | The Dark Knight                      | Action       |  152 mnt | 9.0/10
+ 4    | Parasite                             | Drama        |  132 mnt | 8.5/10
+ 5    | Spider-Man: Across the Spider-Verse  | Animation    |  140 mnt | 8.9/10
+ 6    | Avengers: Doomsday                   | Sci-Fi       |  150 mnt | 9.0/10
+ 7    | Agak Laen                            | Comedy       |  119 mnt | 8.1/10
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 2. Output Menu 2 — Tambah Film Baru
+```text
+ >> TAMBAH FILM BARU KE KATALOG
+
+ Judul Film (hindari tanda '|')  : Agak Laen
+ Kategori (Action/Drama/Sci-Fi/dll): Comedy
+ Durasi (dalam menit)              : 119
+ Rating awal (1.0 - 10.0)          : 8.1
+
+ Film 'Agak Laen' (ID: 7) berhasil ditambahkan & disimpan!
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 3. Output Menu 3 — Buat Daftar Tontonan (Watchlist) Baru
+```text
+ >> BUAT DAFTAR TONTONAN (WATCHLIST) BARU
+
+ Nama Daftar Tontonan: gabut
+
+ Watchlist 'gabut' berhasil dibuat!
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 4. Output Menu 4 — Tambahkan Film ke Watchlist
+```text
+ >> TAMBAHKAN FILM KE WATCHLIST
+
+ Daftar Watchlist Tersedia:
+  1. gabut (4 film)
+
+ Pilih nomor watchlist: 1
+
+ Katalog Film:
+  [ID: 1] Inception (Sci-Fi | 148 mnt | 8.8/10)
+  [ID: 2] Interstellar (Sci-Fi | 169 mnt | 9.2/10)
+  [ID: 3] The Dark Knight (Action | 152 mnt | 9.0/10)
+  [ID: 4] Parasite (Drama | 132 mnt | 8.5/10)
+  [ID: 5] Spider-Man: Across the Spider-Verse (Animation | 140 mnt | 8.9/10)
+  [ID: 6] Avengers: Doomsday (Sci-Fi | 150 mnt | 9.0/10)
+  [ID: 7] Agak Laen (Comedy | 119 mnt | 8.1/10)
+
+ Masukkan ID Film yang ingin ditambahkan: 7
+
+ Film 'Agak Laen' berhasil ditambahkan ke 'gabut'!
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 5. Output Menu 5 — Putar Film dari Watchlist (Animasi Player)
+```text
+ >> PILIH & PUTAR FILM DARI WATCHLIST
+
+  1. gabut (4 film)
+
+ Pilih nomor watchlist: 1
+
+ Koleksi Film dalam [gabut]:
+  1. Inception (Sci-Fi | 148 mnt | Rating 8.8/10)
+  2. Interstellar (Sci-Fi | 169 mnt | Rating 9.2/10)
+  3. Avengers: Doomsday (Sci-Fi | 150 mnt | Rating 9.0/10)
+  4. Agak Laen (Comedy | 119 mnt | Rating 8.1/10)
+
+ Pilih nomor film yang akan diputar (1-4): 4
+```
 
 ```text
- ┌────────────────────────────────────────────────────────────────────────────┐
- │               N E T F L I X   S T R E A M I N G   S I M U L A T O R          │
- │                 Sistem Manajemen Katalog, Watchlist & Player               │
- ├────────────────────────────────────────────────────────────────────────────┤
- │ [NOW PLAYING] Inception                 | Sci-Fi     | 148 mnt | 8.8/10    │
- └────────────────────────────────────────────────────────────────────────────┘
+====================================================================
+  NETFLIX STREAMING PLAYER  -  [PLAYING]
+====================================================================
+  Judul    : Agak Laen                                           
+  Kategori : Comedy       | Durasi: 119 mnt | Rating: 8.1/10      
+ +----------------------------------------------------------------+
+ |                             ||       ||       ||               |
+ |                     ||      ||    || ||    || ||    ||         |
+ |                  || || ||   || || || || || || || || ||         |
+ |                  || || || || || || || || || || || || ||         |
+ |                  -- -- -- -- -- -- -- -- -- --                 |
+ +----------------------------------------------------------------+
 
- [MODUL 1] Katalog Film       -> Muat videos.txt & cetak tabel seluruh film
- [MODUL 2] Tambah Film Baru   -> Validasi durasi & rating -> simpan ke videos.txt
- [MODUL 3] Manajemen List     -> Buat/edit/hapus Watchlist -> simpan ke watchlists.txt
- [MODUL 4] Streaming Player   -> Equalizer 2D + kontrol [P] Pause, [S] Stop, [B] Menu
- [MODUL 5] Riwayat & Rating   -> Log riwayat.txt + hitung rata-rata kumulatif baru
+  059:00 [####################--------------------] 119:00 ( 50%)  
 
- ┌─ [MENU UTAMA] NAVIGASI FITUR APLIKASI ──────────────────── [Status: Aktif] ┐
- │  Menu Utama Aplikasi                                                       │
- │  [1] Tampilkan Semua Film (Katalog)      [6] Hentikan Pemutaran Film       │
- │  [2] Tambah Film Baru ke Katalog         [7] Kelola Watchlist (Edit/Hapus) │
- │  [3] Buat Watchlist Baru                 [8] Lihat Riwayat Tontonan        │
- │  [4] Tambahkan Film ke Watchlist         [9] Cari Film (Judul / Kategori)  │
- │  [5] Putar Film dari Watchlist (Animasi)[10] Beri Rating Film Ditonton     │
- │  [0] Simpan & Keluar dari Aplikasi                                         │
- │                                                                            │
- │  Tabel Katalog Film Tersedia (videos.txt)                                  │
- │  ┌──────┬────────────────────────────────────┬──────────────┬──────────┬─────────┐
- │  │  ID  │            Judul Film              │   Kategori   │  Durasi  │ Rating  │
- │  ├──────┼────────────────────────────────────┼──────────────┼──────────┼─────────┤
- │  │ 1    │ Inception                          │ Sci-Fi       │  148 mnt │  8.8/10 │
- │  │ 2    │ Interstellar                       │ Sci-Fi       │  169 mnt │  9.2/10 │
- │  │ 3    │ The Dark Knight                    │ Action       │  152 mnt │  9.0/10 │
- │  │ 4    │ Parasite                           │ Drama        │  132 mnt │  8.5/10 │
- │  │ 5    │ Spider-Man: Across the Spider-Vers │ Animation    │  140 mnt │  8.9/10 │
- │  │ 6    │ Avengers: Doomsday                 │ Sci-Fi       │  150 mnt │  9.0/10 │
- │  └──────┴────────────────────────────────────┴──────────────┴──────────┴─────────┘
- │                                                                            │
- │  Simulasi Pemutar Media Interaktif (Menu 5 - Watchlist: Favorit Akhir Pekan)
- │  ┌────────────────────────────────────────────────────────────────────────┐
- │  │ NETFLIX STREAMING PLAYER - STATUS: [PLAYING]                           │
- │  │ Judul: Inception | Kategori: Sci-Fi | Durasi: 148 mnt | Rating: 8.8/10 │
- │  │                             ||       ||       ||                       │
- │  │                     ||      ||    || ||    || ||    ||                 │
- │  │                  || || ||   || || || || || || || || ||                 │
- │  │                  || || || || || || || || || || || || ||                 │
- │  │                  -- -- -- -- -- -- -- -- -- --                         │
- │  │ 074:00 [#####################---------------------] 148:00 ( 50%)      │
- │  │ Kontrol: [P] Pause/Resume  |  [S] Stop  |  [B] Kembali ke Menu Utama   │
- │  └────────────────────────────────────────────────────────────────────────┘
- └────────────────────────────────────────────────────────────────────────────┘
+  Kontrol: [P] Pause/Resume  |  [S] Stop  |  [B] Kembali ke Menu   
+```
+
+```text
+================================================================================
+              N E T F L I X   S T R E A M I N G   S I M U L A T O R             
+================================================================================
+ [NOW PLAYING] Agak Laen | Kategori: Comedy | Durasi: 119 mnt | Rating: 8.1/10
+--------------------------------------------------------------------------------
+```
+
+### 6. Output Menu 6 — Hentikan Pemutaran Film
+```text
+ >> HENTIKAN PEMUTARAN FILM
+
+ Pemutaran film 'Agak Laen' telah dihentikan.
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 7. Output Menu 7 — Kelola Watchlist (Edit / Hapus)
+```text
+ >> KELOLA DAFTAR TONTONAN (EDIT & HAPUS)
+
+  1. gabut (4 film)
+
+ Pilih nomor watchlist: 1
+
+ Isi Watchlist [gabut]:
+  1. Inception (Sci-Fi)
+  2. Interstellar (Sci-Fi)
+  3. Avengers: Doomsday (Sci-Fi)
+  4. Agak Laen (Comedy)
+
+ Opsi Pengelolaan:
+  1. Edit Nama Watchlist
+  2. Hapus Satu Film dari Watchlist
+  3. Hapus Seluruh Watchlist
+  0. Kembali
+ Pilih aksi: 1
+ Masukkan nama baru watchlist: gabut
+ Nama watchlist berhasil diubah.
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 8. Output Menu 8 — Lihat Riwayat Tontonan
+```text
+ >> RIWAYAT FILM YANG TELAH DITONTON
+
+  1. [ID: 1] Inception                          | Sci-Fi     | 148 mnt | Rating 8.8/10
+  2. [ID: 7] Agak Laen                          | Comedy     | 119 mnt | Rating 8.1/10
+  3. [ID: 7] Agak Laen                          | Comedy     | 119 mnt | Rating 8.1/10
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 9. Output Menu 9 — Cari Film (Judul / Kategori)
+```text
+ >> CARI FILM (JUDUL / KATEGORI)
+
+ Masukkan kata kunci judul atau kategori: sci
+
+ Hasil pencarian 'sci':
+  - [ID: 1] Inception | Kategori: Sci-Fi | Durasi: 148 mnt | Rating: 8.8/10
+  - [ID: 2] Interstellar | Kategori: Sci-Fi | Durasi: 169 mnt | Rating: 9.2/10
+  - [ID: 6] Avengers: Doomsday | Kategori: Sci-Fi | Durasi: 150 mnt | Rating: 9.0/10
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 10. Output Menu 10 — Beri Rating Film yang Telah Ditonton
+```text
+ >> BERI RATING FILM YANG TELAH DITONTON
+
+ Daftar Riwayat Tontonan:
+  1. [ID: 1] Inception (Rating saat ini: 8.8/10)
+  2. [ID: 7] Agak Laen (Rating saat ini: 8.1/10)
+  3. [ID: 7] Agak Laen (Rating saat ini: 8.1/10)
+
+ Masukkan ID Film yang ingin diberi rating: 7
+ Masukkan rating Anda untuk 'Agak Laen' (1.0 - 10.0): 8.1
+
+ Rating berhasil disimpan! Rating terbaru 'Agak Laen': 8.1/10.0
+
+Tekan [ENTER] untuk melanjutkan...
+```
+
+### 11. Output Menu 0 — Keluar
+```text
+ Terima kasih telah menggunakan Simulasi Netflix!
 ```
 
 ---
 
 ## Format Database File (`.txt`)
 
-* **`videos.txt`** — Format: `ID|Judul|Kategori|Durasi|Rating|JumlahRating`
-  ```text
-  1|Inception|Sci-Fi|148|8.80|14
-  2|Interstellar|Sci-Fi|169|9.20|15
-  ```
-* **`watchlists.txt`** — Format: `NamaWatchlist|JumlahVideo|ID1,ID2,...`
-  ```text
-  Favorit Akhir Pekan|2|1,2
-  ```
-* **`riwayat.txt`** — Format: `ID|Judul|Kategori|Durasi`
-  ```text
-  1|Inception|Sci-Fi|148
-  6|Avengers: Doomsday|Sci-Fi|150
-  ```
+1. **`videos.txt`** — Format: `ID|Judul|Kategori|Durasi|Rating|JumlahRating`
+   ```text
+   1|Inception|Sci-Fi|148|8.80|14
+   2|Interstellar|Sci-Fi|169|9.20|15
+   3|The Dark Knight|Action|152|9.00|12
+   4|Parasite|Drama|132|8.50|11
+   5|Spider-Man: Across the Spider-Verse|Animation|140|8.90|11
+   6|Avengers: Doomsday|Sci-Fi|150|9.00|1
+   7|Agak Laen|Comedy|119|8.07|3
+   ```
+2. **`watchlists.txt`** — Format: `NamaWatchlist|JumlahVideo|ID1,ID2,...`
+   ```text
+   gabut|4|1,2,6,7
+   ```
+3. **`riwayat.txt`** — Format: `ID|Judul|Kategori|Durasi`
+   ```text
+   7|Agak Laen|Comedy|119
+   7|Agak Laen|Comedy|119
+   1|Inception|Sci-Fi|148
+   ```
 
 ---
 
