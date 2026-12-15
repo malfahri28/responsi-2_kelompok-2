@@ -1,11 +1,11 @@
 # Netflix Streaming Simulator (Bahasa C)
 ## By kelompok 2
 #### Anggota :
-#### 1. Aditia Nirwana Putra (21114022610001)
-#### 2. Akhmad Nur Faozan (21114022610003)
-#### 3. Amanda Artha Mulia Anugrah (21114022610005)
-#### 4. Riska Amelia Hapsari (21114022610045)
-#### 5. Muhammad Al Fahri (21114022610029)
+#### 1. Aditia Nirwana Putra (21114022610001) --> laprak, rancang kode
+#### 2. Akhmad Nur Faozan (21114022610003) --> laprak, rancang kode
+#### 3. Amanda Artha Mulia Anugrah (21114022610005) --> tulis kode, rancang kode
+#### 4. Riska Amelia Hapsari (21114022610045) --> tulis code, rancang kode
+#### 5. Muhammad Al Fahri (21114022610029) --> ide konsep, rancang kode, dokumentasi
 
 Aplikasi simulasi layanan *streaming* film berbasis konsol (*Command Line Interface*) yang dibangun menggunakan bahasa pemrograman C. Program ini mengimplementasikan struktur data (`struct` dan *nested struct*), array 1D dan 2D, manipulasi string, kontrol terminal Windows API, serta penyimpanan data permanen berbasis file teks (`File I/O`).
 
