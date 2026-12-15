@@ -1,21 +1,31 @@
-# Netflix Streaming Simulator (Bahasa C)
-## By kelompok 2
-#### Anggota :
-#### 1. Aditia Nirwana Putra (21114022610001) --> laprak, rancang kode
-#### 2. Akhmad Nur Faozan (21114022610003) --> laprak, rancang kode
-#### 3. Amanda Artha Mulia Anugrah (21114022610005) --> tulis kode, rancang kode
-#### 4. Riska Amelia Hapsari (21114022610045) --> tulis code, rancang kode
-#### 5. Muhammad Al Fahri (21114022610029) --> ide konsep, rancang kode, dokumentasi
+<div align="center">
 
-Aplikasi simulasi layanan *streaming* film berbasis konsol (*Command Line Interface*) yang dibangun menggunakan bahasa pemrograman C. Program ini mengimplementasikan struktur data (`struct` dan *nested struct*), array 1D dan 2D, manipulasi string, kontrol terminal Windows API, serta penyimpanan data permanen berbasis file teks (`File I/O`).
+# NETFLIX STREAMING SIMULATOR
+### Tugas Responsi — Konsep Pemrograman (Bahasa C)
+**Kelompok 2**
+
+</div>
+
+---
+
+## Anggota Kelompok & Pembagian Tugas
+
+| No | Nama Lengkap | NIM | Pembagian Tugas |
+| :---: | :--- | :---: | :--- |
+| 1 | **Aditia Nirwana Putra** | `21114022610001` | Laporan Praktikum (Laprak), Rancang Kode |
+| 2 | **Akhmad Nur Faozan** | `21114022610003` | Laporan Praktikum (Laprak), Rancang Kode |
+| 3 | **Amanda Artha Mulia Anugrah** | `21114022610005` | Tulis Kode, Rancang Kode |
+| 4 | **Riska Amelia Hapsari** | `21114022610045` | Tulis Kode, Rancang Kode |
+| 5 | **Muhammad Al Fahri** | `21114022610029` | Ide Konsep, Rancang Kode, Dokumentasi |
 
 ---
 
 ## Daftar Isi
-1. [Fitur Utama](#fitur-utama)
-2. [Struktur File Proyek](#struktur-file-proyek)
-3. [Arsitektur Modular Program](#arsitektur-modular-program)
-4. [Penjelasan Lengkap Kodingan (`netflix_simulator.c`)](#penjelasan-lengkap-kodingan-netflix_simulatorc)
+1. [Deskripsi Program](#deskripsi-program)
+2. [Fitur Utama](#fitur-utama)
+3. [Struktur File Proyek](#struktur-file-proyek)
+4. [Arsitektur Modular Program](#arsitektur-modular-program)
+5. [Penjelasan Lengkap Kodingan (`netflix_simulator.c`)](#penjelasan-lengkap-kodingan-netflix_simulatorc)
    - [Bagian 0: Header, Makro Lintas Platform & Konstanta](#bagian-0-header-makro-lintas-platform--konstanta)
    - [Bagian 1: Struktur Data (`struct` & Nested Struct)](#bagian-1-struktur-data-struct--nested-struct)
    - [Bagian 2: Data Memori Global & Status Pemutaran](#bagian-2-data-memori-global--status-pemutaran)
@@ -25,8 +35,13 @@ Aplikasi simulasi layanan *streaming* film berbasis konsol (*Command Line Interf
    - [Bagian 6: Fitur Wajib (CRUD Katalog & Watchlist)](#bagian-6-fitur-wajib-crud-katalog--watchlist)
    - [Bagian 7: Fitur Tambahan (Riwayat, Pencarian, Rating)](#bagian-7-fitur-tambahan-riwayat-pencarian-rating)
    - [Bagian 8: Program Utama (`main`)](#bagian-8-program-utama-main)
-5. [Format Database File (`.txt`)](#format-database-file-txt)
-6. [Cara Kompilasi & Menjalankan](#cara-kompilasi--menjalankan)
+6. [Format Database File (`.txt`)](#format-database-file-txt)
+7. [Cara Kompilasi & Menjalankan](#cara-kompilasi--menjalankan)
+
+---
+
+## Deskripsi Program
+**Netflix Streaming Simulator** adalah aplikasi simulasi layanan *streaming* film berbasis konsol (*Command Line Interface*) yang dibangun menggunakan bahasa pemrograman C. Program ini mengimplementasikan konsep struktur data (`struct` & *nested struct*), array 1D dan 2D, manipulasi string, kontrol terminal Windows API, serta penyimpanan data permanen berbasis file teks (`File I/O`).
 
 ---
 
@@ -45,7 +60,7 @@ Aplikasi simulasi layanan *streaming* film berbasis konsol (*Command Line Interf
 ## Struktur File Proyek
 
 ```text
-responsi konsep pemrograman/
+simulasi netflix kelompok 2/
 ├── netflix_simulator.c     # Kode sumber utama aplikasi
 ├── netflix_simulator.exe   # File hasil kompilasi (Windows)
 ├── videos.txt              # Database katalog film (dibuat otomatis)
@@ -61,7 +76,7 @@ responsi konsep pemrograman/
 Kode `netflix_simulator.c` disusun secara terstruktur menjadi **8 bagian utama** dari atas ke bawah agar setiap fungsi memiliki tanggung jawab yang jelas dan tidak memerlukan *function prototype* terpisah:
 
 | Bagian | Nama Modul | Fungsi Utama |
-| :--- | :--- | :--- |
+| :---: | :--- | :--- |
 | **0** | Header & Makro | Library standar C, deteksi OS Windows, konstanta kapasitas, warna, dan nama file. |
 | **1** | Struktur Data | Definisi tipe data bentukan `Video` dan `Watchlist`. |
 | **2** | Memori Global | Penyimpanan sementara di RAM dan variabel status pemutar media. |
@@ -317,4 +332,3 @@ int main() {
    ```powershell
    .\netflix_simulator.exe
    ```
-
