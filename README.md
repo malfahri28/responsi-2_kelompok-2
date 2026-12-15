@@ -35,8 +35,9 @@
    - [Bagian 6: Fitur Wajib (CRUD Katalog & Watchlist)](#bagian-6-fitur-wajib-crud-katalog--watchlist)
    - [Bagian 7: Fitur Tambahan (Riwayat, Pencarian, Rating)](#bagian-7-fitur-tambahan-riwayat-pencarian-rating)
    - [Bagian 8: Program Utama (`main`)](#bagian-8-program-utama-main)
-6. [Format Database File (`.txt`)](#format-database-file-txt)
-7. [Cara Kompilasi & Menjalankan](#cara-kompilasi--menjalankan)
+6. [Ringkasan Output CLI Interaktif & Penelusuran Alur Program](#ringkasan-output-cli-interaktif--penelusuran-alur-program)
+7. [Format Database File (`.txt`)](#format-database-file-txt)
+8. [Cara Kompilasi & Menjalankan](#cara-kompilasi--menjalankan)
 
 ---
 
@@ -46,14 +47,14 @@
 ---
 
 ## Fitur Utama
-- **Katalog Film:** Menampilkan daftar film lengkap beserta ID, judul, genre, durasi asli (menit), dan skor rating.
-- **Tambah Film Baru:** Menambahkan film baru ke katalog dengan validasi input dan penyimpanan otomatis ke `videos.txt`.
-- **Manajemen Watchlist:** Membuat daftar tontonan baru, menambahkan film ke dalam daftar (anti-duplikat), mengubah nama daftar, menghapus satu film dari daftar, hingga menghapus seluruh daftar.
-- **Simulasi Pemutaran Interaktif:** Menampilkan animasi diagram batang (*bar equalizer*) dan *progress bar* durasi film lengkap dengan kontrol tombol langsung (`[P]` Pause/Resume, `[S]` Stop, `[B]` Kembali ke menu sambil tetap memutar di latar belakang).
-- **Riwayat Tontonan:** Mencatat otomatis setiap film yang diputar dan menampilkannya dari urutan terbaru ke terlama.
-- **Pencarian Film (*Case-Insensitive*):** Mencari film berdasarkan potongan kata pada judul maupun kategori tanpa membedakan huruf besar/kecil.
-- **Sistem Rating Kumulatif:** Pengguna dapat memberi nilai `1.0 - 10.0` pada film yang pernah ditonton, dan skor rating diperbarui menggunakan rata-rata tertimbang.
-- **Penyimpanan Persisten (`File I/O`):** Semua perubahan otomatis ditulis ke file teks lokal sehingga tetap tersimpan meski program ditutup.
+* **Katalog Film:** Menampilkan daftar film lengkap beserta ID, judul, genre, durasi asli (menit), dan skor rating.
+* **Tambah Film Baru:** Menambahkan film baru ke katalog dengan validasi input dan penyimpanan otomatis ke `videos.txt`.
+* **Manajemen Watchlist:** Membuat daftar tontonan baru, menambahkan film ke dalam daftar (anti-duplikat), mengubah nama daftar, menghapus satu film dari daftar, hingga menghapus seluruh daftar.
+* **Simulasi Pemutaran Interaktif:** Menampilkan animasi diagram batang (*bar equalizer*) dan *progress bar* durasi film lengkap dengan kontrol tombol langsung (`[P]` Pause/Resume, `[S]` Stop, `[B]` Kembali ke menu sambil tetap memutar di latar belakang).
+* **Riwayat Tontonan:** Mencatat otomatis setiap film yang diputar dan menampilkannya dari urutan terbaru ke terlama.
+* **Pencarian Film (*Case-Insensitive*):** Mencari film berdasarkan potongan kata pada judul maupun kategori tanpa membedakan huruf besar/kecil.
+* **Sistem Rating Kumulatif:** Pengguna dapat memberi nilai `1.0 - 10.0` pada film yang pernah ditonton, dan skor rating diperbarui menggunakan rata-rata tertimbang.
+* **Penyimpanan Persisten (`File I/O`):** Semua perubahan otomatis ditulis ke file teks lokal sehingga tetap tersimpan meski program ditutup.
 
 ---
 
@@ -72,7 +73,6 @@ simulasi netflix kelompok 2/
 ---
 
 ## Arsitektur Modular Program
-
 Kode `netflix_simulator.c` disusun secara terstruktur menjadi **8 bagian utama** dari atas ke bawah agar setiap fungsi memiliki tanggung jawab yang jelas dan tidak memerlukan *function prototype* terpisah:
 
 | Bagian | Nama Modul | Fungsi Utama |
@@ -108,14 +108,13 @@ Program memanfaatkan preprocessor `#ifdef _WIN32` untuk mendeteksi apakah kode d
     #define TIDUR_MS(ms) usleep((ms) * 1000)
 #endif
 ```
-* **Penjelasan Kodingan:**
-  - `<stdio.h>` menangani `printf`, `scanf`, `fgets`, `fopen`, `fprintf`, dan `sscanf`.
-  - `<string.h>` menyediakan `strlen`, `strcpy`, `strncpy`, `strstr`, dan `strtok`.
-  - `<ctype.h>` menyediakan fungsi `tolower()` untuk pencarian huruf kecil.
-  - Pada Windows, `<windows.h>` dipakai untuk mengatur warna teks konsol (`WARNA_MERAH = 12`, `WARNA_HIJAU = 10`, dll.), menggerakkan kursor, dan membaca penekanan tombol keyboard secara langsung.
-  - Konstanta batas memori didefinisikan lewat makro `#define` (`MAX_VIDEO = 100`, `MAX_WATCHLIST = 20`, `MAX_KOLEKSI = 30`, `MAX_RIWAYAT = 100`) agar ukuran array konsisten di seluruh kode.
 
----
+* **Penjelasan Kodingan:**
+  * `<stdio.h>` menangani `printf`, `scanf`, `fgets`, `fopen`, `fprintf`, dan `sscanf`.
+  * `<string.h>` menyediakan `strlen`, `strcpy`, `strncpy`, `strstr`, dan `strtok`.
+  * `<ctype.h>` menyediakan fungsi `tolower()` untuk pencarian huruf kecil.
+  * Pada Windows, `<windows.h>` dipakai untuk mengatur warna teks konsol (`WARNA_MERAH = 12`, `WARNA_HIJAU = 10`, dll.), menggerakkan kursor, dan membaca penekanan tombol keyboard secara langsung.
+  * Konstanta batas memori didefinisikan lewat makro `#define` (`MAX_VIDEO = 100`, `MAX_WATCHLIST = 20`, `MAX_KOLEKSI = 30`, `MAX_RIWAYAT = 100`) agar ukuran array konsisten di seluruh kode.
 
 ### Bagian 1: Struktur Data (`struct` & Nested Struct)
 Entitas film dan daftar tontonan dimodelkan dengan dua struktur data:
@@ -136,11 +135,10 @@ typedef struct {
     int jumlahVideo;
 } Watchlist;
 ```
-* **Penjelasan Kodingan:**
-  - `Video` menyimpan seluruh metadata satu judul film, termasuk `jumlahRating` yang diperlukan agar perhitungan rating baru tetap akurat secara proporsional.
-  - `Watchlist` menggunakan konsep **nested struct**, yaitu menyimpan array `koleksiVideo[]` bertipe `Video` di dalam struktur `Watchlist`, lengkap dengan penghitung `jumlahVideo`.
 
----
+* **Penjelasan Kodingan:**
+  * `Video` menyimpan seluruh metadata satu judul film, termasuk `jumlahRating` yang diperlukan agar perhitungan rating baru tetap akurat secara proporsional.
+  * `Watchlist` menggunakan konsep **nested struct**, yaitu menyimpan array `koleksiVideo[]` bertipe `Video` di dalam struktur `Watchlist`, lengkap dengan penghitung `jumlahVideo`.
 
 ### Bagian 2: Data Memori Global & Status Pemutaran
 ```c
@@ -156,68 +154,63 @@ int totalRiwayat = 0;
 Video videoSedangDiputar;
 int statusMemutar = 0; // 0 = Berhenti, 1 = Sedang Diputar
 ```
-* **Penjelasan Kodingan:**
-  - Ketiga array global (`katalogVideo`, `daftarWatchlist`, `riwayatTontonan`) bertindak sebagai penyimpanan aktif di RAM selama aplikasi berjalan.
-  - `statusMemutar` berfungsi sebagai *flag* boolean (`0` atau `1`) untuk memberi tahu fungsi `cetakHeader()` apakah harus menampilkan banner hijau `[NOW PLAYING]` di bagian atas layar.
 
----
+* **Penjelasan Kodingan:**
+  * Ketiga array global (`katalogVideo`, `daftarWatchlist`, `riwayatTontonan`) bertindak sebagai penyimpanan aktif di RAM selama aplikasi berjalan.
+  * `statusMemutar` berfungsi sebagai *flag* boolean (`0` atau `1`) untuk memberi tahu fungsi `cetakHeader()` apakah harus menampilkan banner hijau `[NOW PLAYING]` di bagian atas layar.
 
 ### Bagian 3: Fungsi Kontrol Terminal & Utility
 Bagian ini berisi fungsi-fungsi pembantu (*helper functions*) untuk antarmuka konsol dan keamanan input:
 
-1. **Manipulasi Konsol Windows (`aturWarna`, `aturPosisiKursor`, `bersihkanLayar`):**
-   - `SetConsoleTextAttribute()` mengubah warna teks terminal tanpa karakter ANSI yang terkadang tidak terbaca di CMD lama.
-   - `SetConsoleCursorPosition()` memindahkan kursor kembali ke titik `(0, 0)` saat animasi berjalan agar layar tidak berkedip (*flicker-free*).
-   - `FillConsoleOutputCharacter()` membersihkan seluruh layar konsol dengan cepat.
+* **Manipulasi Konsol Windows (`aturWarna`, `aturPosisiKursor`, `bersihkanLayar`):**
+  * `SetConsoleTextAttribute()` mengubah warna teks terminal tanpa karakter ANSI yang terkadang tidak terbaca di CMD lama.
+  * `SetConsoleCursorPosition()` memindahkan kursor kembali ke titik `(0, 0)` saat animasi berjalan agar layar tidak berkedip (*flicker-free*).
+  * `FillConsoleOutputCharacter()` membersihkan seluruh layar konsol dengan cepat.
+* **Pembersihan Buffer Input (`bersihkanBuffer`, `bacaString`, `buangSisaTombolConsole`):**
 
-2. **Pembersihan Buffer Input (`bersihkanBuffer`, `bacaString`, `buangSisaTombolConsole`):**
-   ```c
-   void bersihkanBuffer() {
-       int c;
-       while ((c = getchar()) != '\n' && c != EOF);
-   }
+```c
+void bersihkanBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
 
-   void bacaString(char *tujuan, int ukuran) {
-       if (fgets(tujuan, ukuran, stdin) != NULL) {
-           size_t len = strlen(tujuan);
-           if (len > 0 && tujuan[len - 1] == '\n') {
-               tujuan[len - 1] = '\0';
-           }
-       }
-   }
-   ```
-   - Dalam bahasa C, `scanf("%d", ...)` menyisakan karakter enter (`\n`) di *stdin*. Tanpa `bersihkanBuffer()`, pemanggilan `fgets()` berikutnya akan langsung terbaca kosong.
-   - `bacaString()` memakai `fgets()` agar judul film berspasi (misalnya `"Spider-Man: Across the Spider-Verse"`) terbaca penuh, lalu menghapus `\n` di akhir string.
-   - `FlushConsoleInputBuffer()` pada `buangSisaTombolConsole()` menghapus antrean tombol `P`/`S`/`B` setelah pemutaran video selesai agar huruf tersebut tidak bocor ke menu utama.
+void bacaString(char *tujuan, int ukuran) {
+    if (fgets(tujuan, ukuran, stdin) != NULL) {
+        size_t len = strlen(tujuan);
+        if (len > 0 && tujuan[len - 1] == '\n') {
+            tujuan[len - 1] = '\0';
+        }
+    }
+}
+```
 
-3. **Pencarian Indeks & Sinkronisasi (`cariIndeksKatalog`, `keHurufKecil`, `sinkronkanDataVideo`):**
-   - `cariIndeksKatalog(int id)` melakukan *linear search* untuk menemukan posisi indeks film di `katalogVideo[]`.
-   - `sinkronkanDataVideo(Video vBaru)` menyalin pembaruan data film (ketika rating berubah) ke semua watchlist, riwayat tontonan, dan `videoSedangDiputar` agar data di seluruh tampilan selalu seragam.
-
----
+  * Dalam bahasa C, `scanf("%d", ...)` menyisakan karakter enter (`\n`) di *stdin*. Tanpa `bersihkanBuffer()`, pemanggilan `fgets()` berikutnya akan langsung terbaca kosong.
+  * `bacaString()` memakai `fgets()` agar judul film berspasi (misalnya `"Spider-Man: Across the Spider-Verse"`) terbaca penuh, lalu menghapus `\n` di akhir string.
+  * `FlushConsoleInputBuffer()` pada `buangSisaTombolConsole()` menghapus antrean tombol `P`/`S`/`B` setelah pemutaran video selesai agar huruf tersebut tidak bocor ke menu utama.
+* **Pencarian Indeks & Sinkronisasi (`cariIndeksKatalog`, `keHurufKecil`, `sinkronkanDataVideo`):**
+  * `cariIndeksKatalog(int id)` melakukan *linear search* untuk menemukan posisi indeks film di `katalogVideo[]`.
+  * `sinkronkanDataVideo(Video vBaru)` menyalin pembaruan data film (ketika rating berubah) ke semua watchlist, riwayat tontonan, dan `videoSedangDiputar` agar data di seluruh tampilan selalu seragam.
 
 ### Bagian 4: Manajemen Penyimpanan File (`File I/O`)
 Seluruh data disimpan secara permanen dalam file teks menggunakan pemisah karakter pipa (`|`):
 
-1. **Menulis Data ke File (`simpanSemuaVideo`, `simpanSemuaWatchlist`, `simpanSemuaRiwayat`):**
-   ```c
-   fprintf(fp, "%d|%s|%s|%d|%.2f|%d\n",
-           katalogVideo[i].id, katalogVideo[i].judul,
-           katalogVideo[i].kategori, katalogVideo[i].durasi,
-           katalogVideo[i].rating, katalogVideo[i].jumlahRating);
-   fflush(fp);
-   fclose(fp);
-   ```
-   - Mode `"w"` menulis ulang isi file dengan data terbaru dari memori. Pemanggilan `fflush(fp)` memaksa data langsung ditulis dari *buffer* ke penyimpanan fisik sebelum file ditutup.
+* **Menulis Data ke File (`simpanSemuaVideo`, `simpanSemuaWatchlist`, `simpanSemuaRiwayat`):**
 
-2. **Membaca Data dari File (`muatSemuaVideo`, `muatSemuaWatchlist`, `muatSemuaRiwayat`):**
-   - `muatSemuaVideo()` membaca tiap baris dengan `fgets()`, lalu mem-parsing 6 kolom menggunakan `sscanf(baris, "%d|%99[^|]|%49[^|]|%d|%f|%d", ...)`. Simbol `%[^|]` berarti *"baca semua karakter termasuk spasi sampai bertemu tanda `|`"* .
-   - `muatSemuaWatchlist()` menggunakan `strtok(baris, "|")` untuk mengambil nama watchlist, jumlah film, dan daftar ID film, lalu memecah daftar ID yang dipisah tanda koma (`,`) dengan `strtok(tIds, ",")` dan mencocokkannya ke katalog.
+```c
+fprintf(fp, "%d|%s|%s|%d|%.2f|%d\n",
+        katalogVideo[i].id, katalogVideo[i].judul,
+        katalogVideo[i].kategori, katalogVideo[i].durasi,
+        katalogVideo[i].rating, katalogVideo[i].jumlahRating);
+fflush(fp);
+fclose(fp);
+```
 
-3. **Inisialisasi Awal (`inisialisasiProgram`):**
-   - Mengecek keberadaan `videos.txt` lewat `muatSemuaVideo()`. Jika file belum ada, program otomatis mengisi 6 film layar lebar bawaan dan 1 watchlist awal (*"Favorit Akhir Pekan"*), lalu menyimpannya ke file `.txt`.
-
----
+  * Mode `"w"` menulis ulang isi file dengan data terbaru dari memori. Pemanggilan `fflush(fp)` memaksa data langsung ditulis dari *buffer* ke penyimpanan fisik sebelum file ditutup.
+* **Membaca Data dari File (`muatSemuaVideo`, `muatSemuaWatchlist`, `muatSemuaRiwayat`):**
+  * `muatSemuaVideo()` membaca tiap baris dengan `fgets()`, lalu mem-parsing 6 kolom menggunakan `sscanf(baris, "%d|%99[^|]|%49[^|]|%d|%f|%d", ...)`. Simbol `%[^|]` berarti *"baca semua karakter termasuk spasi sampai bertemu tanda `|`"* .
+  * `muatSemuaWatchlist()` menggunakan `strtok(baris, "|")` untuk mengambil nama watchlist, jumlah film, dan daftar ID film, lalu memecah daftar ID yang dipisah tanda koma (`,`) dengan `strtok(tIds, ",")` dan mencocokkannya ke katalog.
+* **Inisialisasi Awal (`inisialisasiProgram`):**
+  * Mengecek keberadaan `videos.txt` lewat `muatSemuaVideo()`. Jika file belum ada, program otomatis mengisi 6 film layar lebar bawaan dan 1 watchlist awal (`"Favorit Akhir Pekan"`), lalu menyimpannya ke file `.txt`.
 
 ### Bagian 5: Header & Animasi Pemutaran Real-Time
 Fungsi `animasiPemutaranVideo(Video v)` menjalankan simulasi pemutar video interaktif di terminal:
@@ -230,45 +223,40 @@ int polaBatang[4][10] = {
     {3, 1, 4, 3, 5, 4, 1, 3, 5, 2}
 };
 ```
-* **Penjelasan Kodingan:**
-  - **Logging Riwayat Otomatis:** Begitu video diputar, data film langsung ditambahkan ke `riwayatTontonan[]` dan disimpan ke `riwayat.txt`.
-  - **Render Diagram Batang (Array 2D):** Matriks `polaBatang[4][10]` menyimpan tinggi 10 kolom batang untuk 4 frame animasi. Perulangan bersarang mencetak simbol `||` dari baris atas (`5`) ke bawah (`1`) apabila `tinggi >= baris`.
-  - **Progress Bar & Waktu Berjalan:** Menghitung persentase `(langkah * 100) / totalLangkah` dan menampilkan estimasi menit berjalan (`menitBerjalan`) dengan bar `#` dan `-`.
-  - **Kontrol Keyboard Real-Time (`GetAsyncKeyState`):** Dalam setiap langkah animasi, program mengecek status tombol secara *non-blocking* sebanyak 5 kali jeda 50 ms:
-    - **`[P]`**: Membalik status `dijeda = !dijeda` (dilengkapi variabel `tombolPTertahan` sebagai *debounce* agar satu kali tekan tidak terbaca berkali-kali).
-    - **`[S]`**: Menghentikan video (`statusMemutar = 0`) dan keluar dari pemutar.
-    - **`[B]`**: Keluar ke menu utama dengan tetap mempertahankan `statusMemutar = 1` sehingga pemutaran tetap aktif di header menu.
 
----
+* **Penjelasan Kodingan:**
+  * **Logging Riwayat Otomatis:** Begitu video diputar, data film langsung ditambahkan ke `riwayatTontonan[]` dan disimpan ke `riwayat.txt`.
+  * **Render Diagram Batang (Array 2D):** Matriks `polaBatang[4][10]` menyimpan tinggi 10 kolom batang untuk 4 frame animasi. Perulangan bersarang mencetak simbol `||` dari baris atas (`5`) ke bawah (`1`) apabila `tinggi >= baris`.
+  * **Progress Bar & Waktu Berjalan:** Menghitung persentase `(langkah * 100) / totalLangkah` dan menampilkan estimasi menit berjalan (`menitBerjalan`) dengan bar `#` dan `-`.
+  * **Kontrol Keyboard Real-Time (`GetAsyncKeyState`):** Dalam setiap langkah animasi, program mengecek status tombol secara *non-blocking* sebanyak 5 kali jeda 50 ms:
+    * `[P]`: Membalik status `dijeda = !dijeda` (dilengkapi variabel `tombolPTertahan` sebagai *debounce* agar satu kali tekan tidak terbaca berkali-kali).
+    * `[S]`: Menghentikan video (`statusMemutar = 0`) dan keluar dari pemutar.
+    * `[B]`: Keluar ke menu utama dengan tetap mempertahankan `statusMemutar = 1` sehingga pemutaran tetap aktif di header menu.
 
 ### Bagian 6: Fitur Wajib (CRUD Katalog & Watchlist)
-1. **`tampilkanSemuaVideo()` (Menu 1):** Mencetak seluruh isi `katalogVideo[]` dalam format kolom rapi menggunakan *format specifier* lebar tetap (`%-4d`, `%-36s`, `%-12s`).
-2. **`tambahVideoBaru()` (Menu 2):** Membuat ID otomatis (`id terakhir + 1`), memvalidasi agar `durasi > 0` dan `rating` berada pada rentang `1.0 - 10.0`, lalu langsung memanggil `simpanSemuaVideo()`.
-3. **`buatWatchlistBaru()` (Menu 3):** Menambahkan struktur `Watchlist` baru ke `daftarWatchlist[]` dengan `jumlahVideo = 0` dan menyimpannya ke `watchlists.txt`.
-4. **`tambahVideoKeWatchlist()` (Menu 4):** Menampilkan daftar watchlist dan katalog film, melakukan pengecekan perulangan agar ID film yang sama tidak masuk dua kali ke satu watchlist, lalu menyimpannya.
-5. **`putarVideoDariWatchlist()` (Menu 5):** Memilih watchlist dan nomor urut film di dalamnya untuk dikirim ke `animasiPemutaranVideo()`.
-6. **`hentikanPemutaranVideo()` (Menu 6):** Mengubah `statusMemutar` menjadi `0` jika ada film yang berjalan di latar belakang.
-7. **`kelolaWatchlist()` (Menu 7):** Menyediakan 3 aksi pengelolaan:
-   - *Edit Nama Watchlist:* Menimpa `namaDaftar` dengan string baru.
-   - *Hapus Satu Film:* Menggeser elemen array `koleksiVideo[i] = koleksiVideo[i + 1]` mulai dari indeks yang dihapus lalu mengurangi `jumlahVideo--`.
-   - *Hapus Seluruh Watchlist:* Menggeser elemen array `daftarWatchlist[i] = daftarWatchlist[i + 1]` dan mengurangi `totalWatchlist--`.
-
----
+* `tampilkanSemuaVideo()` (Menu 1): Mencetak seluruh isi `katalogVideo[]` dalam format kolom rapi menggunakan *format specifier* lebar tetap (`%-4d`, `%-36s`, `%-12s`).
+* `tambahVideoBaru()` (Menu 2): Membuat ID otomatis (`id terakhir + 1`), memvalidasi agar `durasi > 0` dan `rating` berada pada rentang `1.0 - 10.0`, lalu langsung memanggil `simpanSemuaVideo()`.
+* `buatWatchlistBaru()` (Menu 3): Menambahkan struktur `Watchlist` baru ke `daftarWatchlist[]` dengan `jumlahVideo = 0` dan menyimpannya ke `watchlists.txt`.
+* `tambahVideoKeWatchlist()` (Menu 4): Menampilkan daftar watchlist dan katalog film, melakukan pengecekan perulangan agar ID film yang sama tidak masuk dua kali ke satu watchlist, lalu menyimpannya.
+* `putarVideoDariWatchlist()` (Menu 5): Memilih watchlist dan nomor urut film di dalamnya untuk dikirim ke `animasiPemutaranVideo()`.
+* `hentikanPemutaranVideo()` (Menu 6): Mengubah `statusMemutar` menjadi `0` jika ada film yang berjalan di latar belakang.
+* `kelolaWatchlist()` (Menu 7): Menyediakan 3 aksi pengelolaan:
+  * **Edit Nama Watchlist:** Menimpa `namaDaftar` dengan string baru.
+  * **Hapus Satu Film:** Menggeser elemen array `koleksiVideo[i] = koleksiVideo[i + 1]` mulai dari indeks yang dihapus lalu mengurangi `jumlahVideo--`.
+  * **Hapus Seluruh Watchlist:** Menggeser elemen array `daftarWatchlist[i] = daftarWatchlist[i + 1]` dan mengurangi `totalWatchlist--`.
 
 ### Bagian 7: Fitur Tambahan (Riwayat, Pencarian, Rating)
-1. **`lihatRiwayatTontonan()` (Menu 8):** Melakukan iterasi mundur dari `totalRiwayat - 1` menuju `0` agar tontonan paling baru tampil di urutan nomor 1.
-2. **`cariVideo()` (Menu 9):** Mengubah kata kunci input maupun `judul` dan `kategori` di katalog ke huruf kecil menggunakan `keHurufKecil()`, lalu mencari kecocokan substring dengan `strstr()`.
-3. **`beriRatingVideo()` (Menu 10):**
-   - Memvalidasi apakah `idTarget` pernah ditonton dengan mencarinya di `riwayatTontonan[]`.
-   - Menghitung rata-rata rating kumulatif baru:
-     ```c
-     float totalSkor = katalogVideo[idx].rating * katalogVideo[idx].jumlahRating;
-     katalogVideo[idx].jumlahRating++;
-     katalogVideo[idx].rating = (totalSkor + ratingBaru) / katalogVideo[idx].jumlahRating;
-     ```
-   - Memanggil `sinkronkanDataVideo()` dan `simpanSemuaVideo()` agar skor baru langsung tersimpan permanen.
-
----
+* `lihatRiwayatTontonan()` (Menu 8): Melakukan iterasi mundur dari `totalRiwayat - 1` menuju `0` agar tontonan paling baru tampil di urutan nomor 1.
+* `cariVideo()` (Menu 9): Mengubah kata kunci input maupun `judul` dan `kategori` di katalog ke huruf kecil menggunakan `keHurufKecil()`, lalu mencari kecocokan substring dengan `strstr()`.
+* `beriRatingVideo()` (Menu 10):
+  * Memvalidasi apakah `idTarget` pernah ditonton dengan mencarinya di `riwayatTontonan[]`.
+  * Menghitung rata-rata rating kumulatif baru:
+    ```c
+    float totalSkor = katalogVideo[idx].rating * katalogVideo[idx].jumlahRating;
+    katalogVideo[idx].jumlahRating++;
+    katalogVideo[idx].rating = (totalSkor + ratingBaru) / katalogVideo[idx].jumlahRating;
+    ```
+  * Memanggil `sinkronkanDataVideo()` dan `simpanSemuaVideo()` agar skor baru langsung tersimpan permanen.
 
 ### Bagian 8: Program Utama (`main`)
 ```c
@@ -294,30 +282,87 @@ int main() {
     return 0;
 }
 ```
+
 * **Penjelasan Kodingan:**
-  - `inisialisasiProgram()` dijalankan satu kali di awal untuk memuat seluruh database `.txt`.
-  - Perulangan `do-while` menjaga program tetap berjalan sampai pengguna memilih angka `0`.
-  - Jika pengguna memasukkan huruf pada input angka `pilihan`, `scanf("%d", &pilihan) != 1` akan menangkap kesalahan tersebut, membersihkan buffer input, dan mengulang menu tanpa membuat program *infinite loop*.
-  - Saat memilih `0`, program melakukan penyimpanan akhir untuk ketiga file `.txt` sebelum keluar.
+  * `inisialisasiProgram()` dijalankan satu kali di awal untuk memuat seluruh database `.txt`.
+  * Perulangan `do-while` menjaga program tetap berjalan sampai pengguna memilih angka `0`.
+  * Jika pengguna memasukkan huruf pada input angka pilihan, `scanf("%d", &pilihan) != 1` akan menangkap kesalahan tersebut, membersihkan buffer input, dan mengulang menu tanpa membuat program *infinite loop*.
+  * Saat memilih `0`, program melakukan penyimpanan akhir untuk ketiga file `.txt` sebelum keluar.
+
+---
+
+## Ringkasan Output CLI Interaktif & Penelusuran Alur Program
+
+Saat menjalankan program (`.\netflix_simulator.exe`), CLI menampilkan panel berbingkai rapi dari **Menu Utama** hingga simulasi pemutar media dan pembaruan rating:
+
+```text
+ ┌────────────────────────────────────────────────────────────────────────────┐
+ │               N E T F L I X   S T R E A M I N G   S I M U L A T O R          │
+ │                 Sistem Manajemen Katalog, Watchlist & Player               │
+ ├────────────────────────────────────────────────────────────────────────────┤
+ │ [NOW PLAYING] Inception                 | Sci-Fi     | 148 mnt | 8.8/10    │
+ └────────────────────────────────────────────────────────────────────────────┘
+
+ [MODUL 1] Katalog Film       -> Muat videos.txt & cetak tabel seluruh film
+ [MODUL 2] Tambah Film Baru   -> Validasi durasi & rating -> simpan ke videos.txt
+ [MODUL 3] Manajemen List     -> Buat/edit/hapus Watchlist -> simpan ke watchlists.txt
+ [MODUL 4] Streaming Player   -> Equalizer 2D + kontrol [P] Pause, [S] Stop, [B] Menu
+ [MODUL 5] Riwayat & Rating   -> Log riwayat.txt + hitung rata-rata kumulatif baru
+
+ ┌─ [MENU UTAMA] NAVIGASI FITUR APLIKASI ──────────────────── [Status: Aktif] ┐
+ │  Menu Utama Aplikasi                                                       │
+ │  [1] Tampilkan Semua Film (Katalog)      [6] Hentikan Pemutaran Film       │
+ │  [2] Tambah Film Baru ke Katalog         [7] Kelola Watchlist (Edit/Hapus) │
+ │  [3] Buat Watchlist Baru                 [8] Lihat Riwayat Tontonan        │
+ │  [4] Tambahkan Film ke Watchlist         [9] Cari Film (Judul / Kategori)  │
+ │  [5] Putar Film dari Watchlist (Animasi)[10] Beri Rating Film Ditonton     │
+ │  [0] Simpan & Keluar dari Aplikasi                                         │
+ │                                                                            │
+ │  Tabel Katalog Film Tersedia (videos.txt)                                  │
+ │  ┌──────┬────────────────────────────────────┬──────────────┬──────────┬─────────┐
+ │  │  ID  │            Judul Film              │   Kategori   │  Durasi  │ Rating  │
+ │  ├──────┼────────────────────────────────────┼──────────────┼──────────┼─────────┤
+ │  │ 1    │ Inception                          │ Sci-Fi       │  148 mnt │  8.8/10 │
+ │  │ 2    │ Interstellar                       │ Sci-Fi       │  169 mnt │  9.2/10 │
+ │  │ 3    │ The Dark Knight                    │ Action       │  152 mnt │  9.0/10 │
+ │  │ 4    │ Parasite                           │ Drama        │  132 mnt │  8.5/10 │
+ │  │ 5    │ Spider-Man: Across the Spider-Vers │ Animation    │  140 mnt │  8.9/10 │
+ │  │ 6    │ Avengers: Doomsday                 │ Sci-Fi       │  150 mnt │  9.0/10 │
+ │  └──────┴────────────────────────────────────┴──────────────┴──────────┴─────────┘
+ │                                                                            │
+ │  Simulasi Pemutar Media Interaktif (Menu 5 - Watchlist: Favorit Akhir Pekan)
+ │  ┌────────────────────────────────────────────────────────────────────────┐
+ │  │ NETFLIX STREAMING PLAYER - STATUS: [PLAYING]                           │
+ │  │ Judul: Inception | Kategori: Sci-Fi | Durasi: 148 mnt | Rating: 8.8/10 │
+ │  │                             ||       ||       ||                       │
+ │  │                     ||      ||    || ||    || ||    ||                 │
+ │  │                  || || ||   || || || || || || || || ||                 │
+ │  │                  || || || || || || || || || || || || ||                 │
+ │  │                  -- -- -- -- -- -- -- -- -- --                         │
+ │  │ 074:00 [#####################---------------------] 148:00 ( 50%)      │
+ │  │ Kontrol: [P] Pause/Resume  |  [S] Stop  |  [B] Kembali ke Menu Utama   │
+ │  └────────────────────────────────────────────────────────────────────────┘
+ └────────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
 ## Format Database File (`.txt`)
 
-1. **`videos.txt`** — Format: `ID|Judul|Kategori|Durasi|Rating|JumlahRating`
-   ```text
-   1|Inception|Sci-Fi|148|8.80|14
-   2|Interstellar|Sci-Fi|169|9.20|15
-   ```
-2. **`watchlists.txt`** — Format: `NamaWatchlist|JumlahVideo|ID1,ID2,...`
-   ```text
-   Favorit Akhir Pekan|2|1,2
-   ```
-3. **`riwayat.txt`** — Format: `ID|Judul|Kategori|Durasi`
-   ```text
-   1|Inception|Sci-Fi|148
-   6|Avengers: Doomsday|Sci-Fi|150
-   ```
+* **`videos.txt`** — Format: `ID|Judul|Kategori|Durasi|Rating|JumlahRating`
+  ```text
+  1|Inception|Sci-Fi|148|8.80|14
+  2|Interstellar|Sci-Fi|169|9.20|15
+  ```
+* **`watchlists.txt`** — Format: `NamaWatchlist|JumlahVideo|ID1,ID2,...`
+  ```text
+  Favorit Akhir Pekan|2|1,2
+  ```
+* **`riwayat.txt`** — Format: `ID|Judul|Kategori|Durasi`
+  ```text
+  1|Inception|Sci-Fi|148
+  6|Avengers: Doomsday|Sci-Fi|150
+  ```
 
 ---
 
