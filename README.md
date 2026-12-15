@@ -61,13 +61,13 @@
 ## Struktur File Proyek
 
 ```text
-simulasi netflix kelompok 2/
+responsi-2_kelompok-2/
+├── README.md               # Dokumentasi struktur & penjelasan kodingan
 ├── netflix_simulator.c     # Kode sumber utama aplikasi
 ├── netflix_simulator.exe   # File hasil kompilasi (Windows)
-├── videos.txt              # Database katalog film (dibuat otomatis)
-├── watchlists.txt          # Database daftar tontonan (dibuat otomatis)
 ├── riwayat.txt             # Database riwayat pemutaran (dibuat otomatis)
-└── README.md               # Dokumentasi struktur & penjelasan kodingan
+├── videos.txt              # Database katalog film (dibuat otomatis)
+└── watchlists.txt          # Database daftar tontonan (dibuat otomatis)
 ```
 
 ---
